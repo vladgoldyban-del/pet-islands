@@ -566,9 +566,20 @@ block=>block
 );
 
 editSection(
-'for(let i=0;i<25;i++){\nconst g=group(scene);',
+'const flakeGeo=flakeGeometry();',
 'function particles(',
-block=>block.replace('const g=group(scene);','const g=group(frost25);')
+block=>{
+ const pattern=/const\s+g\s*=\s*group\s*\(\s*scene\s*\)\s*;/;
+
+ if(!pattern.test(block)){
+  throw new Error('Не найден объект зимних снежинок');
+ }
+
+ return block.replace(
+  pattern,
+  'const g=group(frost25);'
+ );
+}
 );
 
 replace(
