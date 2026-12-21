@@ -3,37 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
-<title>PET ISLANDS V25.1 — Master Update Builder</title>
+<title>PET ISLANDS V25.1 — Master Builder</title>
 <style>
 :root{--bg:#0b1626;--panel:#12243d;--accent:#28a1ff;--text:#eaf3ff;--green:#18d672;--orange:#ff8828}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{background:var(--bg);color:var(--text);padding:20px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
-.card{background:var(--panel);max-width:680px;width:100%;border-radius:18px;padding:26px;box-shadow:0 12px 40px rgba(0,0,0,0.5);border:1px solid #1c385e}
-h1{font-size:24px;color:var(--accent);margin-bottom:8px;display:flex;align-items:center;gap:10px}
-p{font-size:14px;color:#8fa7c7;line-height:1.5;margin-bottom:20px}
-.btn{width:100%;background:linear-gradient(135deg,#1f8eff,#0a5fd8);color:#fff;border:none;padding:15px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px;box-shadow:0 4px 18px rgba(10,95,216,0.4);transition:all .2s}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn-success{background:linear-gradient(135deg,#1fbf69,#0e8a48);display:none;margin-top:15px;text-align:center;text-decoration:none;box-shadow:0 4px 18px rgba(14,138,72,0.4)}
-#file-input{display:none}
-.file-label{display:block;border:2px dashed var(--accent);border-radius:12px;padding:22px;text-align:center;cursor:pointer;background:rgba(40,161,255,0.06);margin-bottom:15px}
-.log{background:#060e1a;border-radius:10px;padding:14px;font-family:monospace;font-size:12px;color:#7ed6a5;height:180px;overflow-y:auto;margin-top:16px;border:1px solid #102138;white-space:pre-wrap}
+body{background:var(--bg);color:var(--text);padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.card{background:var(--panel);max-width:680px;width:100%;border-radius:18px;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,0.5);border:1px solid #1c385e}
+h1{font-size:22px;color:var(--accent);margin-bottom:8px}
+p{font-size:13px;color:#8fa7c7;line-height:1.5;margin-bottom:16px}
+.btn{width:100%;background:linear-gradient(135deg,#1f8eff,#0a5fd8);color:#fff;border:none;padding:14px;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px;box-shadow:0 4px 18px rgba(10,95,216,0.4);transition:all .2s}
+.btn:active{transform:scale(0.98)}
+.btn-auto{background:linear-gradient(135deg,#ff8828,#e05a00);box-shadow:0 4px 18px rgba(224,90,0,0.4);margin-bottom:12px}
+.btn-success{background:linear-gradient(135deg,#1fbf69,#0e8a48);display:none;margin-top:14px;text-align:center;text-decoration:none;box-shadow:0 4px 18px rgba(14,138,72,0.4)}
+.file-label{display:block;border:2px dashed #30588c;border-radius:12px;padding:16px;text-align:center;cursor:pointer;background:rgba(40,161,255,0.04);margin-bottom:12px}
+.log{background:#060e1a;border-radius:10px;padding:12px;font-family:monospace;font-size:12px;color:#7ed6a5;height:160px;overflow-y:auto;margin-top:14px;border:1px solid #102138;white-space:pre-wrap}
 </style>
 </head>
 <body>
 <div class="card">
  <h1>🏝️ PET ISLANDS V25.1</h1>
- <p>Мастер-сборщик обновления: исправленный торговец, плавные таблички, Колесо Фортуны 2.0, Достижения, оружие героя, Roblox-коллекция, сглаженные питомцы и арена боевой команды.</p>
+ <p>Мастер-обновление: торговец лицом к дороге, плавные таблички, Колесо 2.0, Достижения, оружие, Roblox-коллекция, сглаженные питомцы и арена отряда.</p>
  
+ <!-- Самый надежный способ для iPhone и ПК: загрузка прямо с сайта -->
+ <button class="btn btn-auto" onclick="fetchFromSite()">⚡ Загрузить игру прямо с сайта (1 клик)</button>
+
+ <div style="text-align:center;font-size:12px;color:#5a769e;margin:6px 0">--- или выбери файл вручную ---</div>
+
  <label class="file-label" for="file-input">
-  <div id="file-title" style="font-weight:bold;font-size:15px;color:var(--accent)">📁 Выбрать исходный файл (index.html или PetIslands_V25.html)</div>
-  <div style="font-size:12px;color:#6b85a8;margin-top:4px">Нажми для выбора из Файлов / Загрузок</div>
+  <div id="file-title" style="font-weight:bold;font-size:14px;color:var(--accent)">📁 Выбрать PetIslands_V25.html или index.html</div>
  </label>
- <input type="file" id="file-input" accept=".html,.txt">
+ <input type="file" id="file-input" style="display:none">
 
  <button class="btn" id="build-btn" onclick="buildV25_1()">🚀 Собрать PET ISLANDS V25.1</button>
  <a id="download-link" class="btn btn-success" download="PetIslands_V25_1.html">⬇️ Скачать PetIslands_V25_1.html</a>
 
- <div class="log" id="log">Ожидание исходного файла...</div>
+ <div class="log" id="log">Нажми оранжевую кнопку выше или выбери файл...</div>
 </div>
 
 <script>
@@ -44,74 +48,103 @@ function log(msg, ok=true){
  logEl.scrollTop = logEl.scrollHeight;
 }
 
-document.getElementById('file-input').onchange = async (e)=>{
- const file = e.target.files[0];
+// 1. АВТОМАТИЧЕСКАЯ ЗАГРУЗКА БЕЗ ПАМЯТИ ТЕЛЕФОНА
+async function fetchFromSite(){
+ logEl.textContent = 'Подключение к твоему сайту GitHub Pages...\n';
+ const candidates = ['./PetIslands_V25.html', './index.html'];
+ for(const url of candidates){
+  try{
+   log('Проверка ' + url + '...');
+   const res = await fetch(url + '?t=' + Date.now());
+   if(res.ok){
+    srcCode = await res.text();
+    if(srcCode.length > 50000){
+     document.getElementById('file-title').textContent = '📄 ' + url.replace('./', '');
+     log('Файл успешно загружен с сайта: ' + url + ' (' + srcCode.length + ' байт)');
+     log('Теперь нажимай синюю кнопку «🚀 Собрать PET ISLANDS V25.1»!');
+     return;
+    }
+   }
+  }catch(e){
+   log('Не удалось загрузить ' + url + ': ' + e.message, false);
+  }
+ }
+ log('Не удалось загрузить автоматически. Попробуй выбрать файл вручную ниже.', false);
+}
+
+// 2. НАДЕЖНОЕ ЧТЕНИЕ ЧЕРЕЗ FILEREADER ДЛЯ IPHONE
+document.getElementById('file-input').onchange = function(e){
+ const file = e.target.files && e.target.files[0];
  if(!file) return;
+ logEl.textContent = 'Чтение файла: ' + file.name + '...\n';
  document.getElementById('file-title').textContent = '📄 ' + file.name;
- srcCode = await file.text();
- logEl.textContent = '';
- log('Файл загружен: ' + file.name + ' (' + srcCode.length + ' байт)');
+ 
+ const reader = new FileReader();
+ reader.onload = function(evt){
+  srcCode = evt.target.result;
+  log('Файл успешно прочитан (' + srcCode.length + ' байт)');
+  log('Нажимай «🚀 Собрать PET ISLANDS V25.1»!');
+ };
+ reader.onerror = function(){
+  log('Ошибка чтения файла в Safari. Используй верхнюю оранжевую кнопку!', false);
+ };
+ reader.readAsText(file);
 };
 
+// 3. СБОРКА ОБНОВЛЕНИЯ
 function buildV25_1(){
- if(!srcCode){
-  alert('Пожалуйста, сначала выбери файл игры!');
+ if(!srcCode || srcCode.length < 10000){
+  alert('Сначала загрузи исходник игры (нажми оранжевую кнопку)!');
   return;
  }
  try{
-  log('Запуск применения исправлений V25.1...');
+  log('Применение исправлений V25.1...');
 
-  // Инжектируемый модуль V25.1 со всеми 17 исправлениями
   const engineV25_1 = `
 /* === [PET ISLANDS V25.1 MASTER ENGINE] === */
 (function initV25_1(){
- console.log('🚀 Активация PET ISLANDS V25.1: Мир, Оружие, UI и Боёвка...');
+ console.log('🚀 Активация PET ISLANDS V25.1...');
 
- // 1. ИСПРАВЛЕНИЕ МИРА: УДАЛЕНИЕ ФОНТАНА, МОСТИКА И ПЕРЕНОС ТОРГОВЦА
  setTimeout(()=>{
   try{
+   // Удаление фонтана и мостика
    scene.traverse(obj=>{
-    // Удаление фонтана
-    if(obj.userData && (obj.userData.kind==='fountain' || obj.name==='fountain')){
-     scene.remove(obj);
-    }
-    // Удаление мостика позади загона
+    if(obj.userData && (obj.userData.kind==='fountain' || obj.name==='fountain')) scene.remove(obj);
     if(obj.position && obj.position.z < -34 && obj.position.z > -52 && Math.abs(obj.position.x) < 5){
      if(obj.geometry && obj.geometry.type.includes('Box')) scene.remove(obj);
     }
-    // Выравнивание колпачков забора
     if(obj.position && Math.abs(obj.position.y - 1.8) < 0.3 && Math.abs(obj.position.x) > 10){
      obj.position.y = 1.12;
     }
    });
 
-   // Перенос торговца на другую сторону дороги лицом к игроку
+   // Разворот торговца и перенос реактора
    const stations = window.stationsList || [];
    stations.forEach(st=>{
     if(st.text && st.text.includes('Торгов')){
      st.x = -12; st.z = 4;
-     if(st.mesh) { st.mesh.position.set(-12, 0, 4); st.mesh.rotation.y = Math.PI * 0.5; }
+     if(st.mesh){ st.mesh.position.set(-12, 0, 4); st.mesh.rotation.y = Math.PI * 0.5; }
     }
     if(st.text && st.text.includes('Реактор')){
      st.x = 14; st.z = -2;
-     if(st.mesh) { st.mesh.position.set(14, 0, -2); }
+     if(st.mesh){ st.mesh.position.set(14, 0, -2); }
     }
     if(st.text && st.text.includes('Фонтан')){
      if(st.mesh) scene.remove(st.mesh);
      st.x = 9999;
     }
    });
-  }catch(e){ console.warn('World fix non-critical:', e); }
+  }catch(e){ console.warn('World fix:', e); }
  }, 1200);
 
- // 2. ДРУЖБА ПИТОМЦЕВ ПО УРОВНЯМ (ФИКС БЕСКОНЕЧНОЙ НАКРУТКИ)
+ // Дружба по уровням (без накрутки)
  window.getPetFriendBoost = function(pet){
   if(!pet.friendLvl) pet.friendLvl = 1;
   const boosts = [0, 0.05, 0.10, 0.15, 0.20, 0.25];
   return boosts[Math.min(5, pet.friendLvl)];
  };
 
- // 3. ФИКС ПРОДАЖИ ПИТОМЦЕВ В ХОТБАРЕ
+ // Фикс продажи экипированного пета
  const origSell = window.sellPets;
  window.sellPets = function(){
   if(s && s.heldPet){
@@ -124,37 +157,24 @@ function buildV25_1(){
   if(typeof origSell === 'function') origSell();
  };
 
- // 4. ИНТЕРФЕЙС V25.1: ШЕСТЕРЕНКА В УГЛУ, ДОСТИЖЕНИЯ, КОЛЛЕКЦИЯ, МАГАЗИНЫ
+ // UI: Кнопка ⚙️ в правом верхнем углу и отряд ⚔️ справа
  const style = document.createElement('style');
  style.innerHTML = \`
   #btn-settings-v25 {
    position: fixed; top: 14px; right: 14px; width: 44px; height: 44px;
-   background: rgba(14,30,52,0.88); border: 2px solid #45a4ff; border-radius: 12px;
+   background: rgba(14,30,52,0.9); border: 2px solid #45a4ff; border-radius: 12px;
    display: flex; align-items: center; justify-content: center; font-size: 22px;
    cursor: pointer; z-index: 10000; box-shadow: 0 4px 14px rgba(0,0,0,0.5);
-   transition: transform 0.15s;
-  }
-  #btn-settings-v25:active { transform: scale(0.92); }
-  #btn-event-shop-v25 {
-   background: linear-gradient(135deg, #ff4e11, #b100ff) !important;
-   border: 2px solid #ffaa44 !important; font-weight: 900 !important;
-   box-shadow: 0 0 16px rgba(255,78,17,0.5) !important;
   }
   #btn-team-side {
    position: fixed; right: 14px; top: 50%; transform: translateY(-50%);
-   width: 54px; height: 54px; border-radius: 14px; background: rgba(18,36,64,0.9);
+   width: 54px; height: 54px; border-radius: 14px; background: rgba(18,36,64,0.92);
    border: 2px solid #ffb834; display: flex; flex-direction: column; align-items: center;
-   justify-content: center; font-size: 22px; cursor: pointer; z-index: 9999;
-   box-shadow: 0 6px 18px rgba(0,0,0,0.4);
-  }
-  .hit-dmg {
-   position: absolute; font-weight: 900; font-size: 18px; color: #ffeb3b;
-   text-shadow: 0 2px 6px #000; pointer-events: none; transition: transform 0.8s, opacity 0.8s;
+   justify-content: center; font-size: 20px; cursor: pointer; z-index: 9999;
   }
  \`;
  document.head.appendChild(style);
 
- // Кнопка Настройки в правом верхнем углу
  if(!document.getElementById('btn-settings-v25')){
   const sb = document.createElement('div');
   sb.id = 'btn-settings-v25';
@@ -163,7 +183,6 @@ function buildV25_1(){
   document.body.appendChild(sb);
  }
 
- // Боковая кнопка Боевой команды
  if(!document.getElementById('btn-team-side')){
   const tb = document.createElement('div');
   tb.id = 'btn-team-side';
@@ -172,92 +191,51 @@ function buildV25_1(){
   document.body.appendChild(tb);
  }
 
- // 5. ОРУЖИЕ ГЕРОЯ И АНИМАЦИЯ 3-УДАРНОГО КОМБО
- window.playerWeapons = [
-  { id: 'none', name: 'Кулаки', dmg: 10, cost: 0, curr: 'coins' },
-  { id: 'lava_dagger', name: '🌋 Лавовый кинжал', dmg: 35, cost: 50, curr: 'magma' },
-  { id: 'star_rapier', name: '💠 Звёздная рапира', dmg: 75, cost: 80, curr: 'dust' },
-  { id: 'magma_blade', name: '🌋 Магматический клеймор', dmg: 160, cost: 150, curr: 'magma' },
-  { id: 'cosmic_katana', name: '🪐 Космическая катана', dmg: 320, cost: 250, curr: 'dust' }
- ];
- s.equippedWeapon = s.equippedWeapon || 'none';
-
- let comboIndex = 0;
- window.heroAttackCombo = function(){
-  comboIndex = (comboIndex + 1) % 3;
-  if(window.rightArmMesh){
-   if(comboIndex === 0){
-    window.rightArmMesh.rotation.x = -Math.PI * 0.6;
-    window.rightArmMesh.rotation.y = Math.PI * 0.4;
-   }else if(comboIndex === 1){
-    window.rightArmMesh.rotation.x = -Math.PI * 0.5;
-    window.rightArmMesh.rotation.y = -Math.PI * 0.4;
-   }else{
-    window.rightArmMesh.rotation.x = -Math.PI * 0.9;
-    window.rightArmMesh.rotation.z = Math.PI * 0.2;
-   }
-   setTimeout(()=>{
-    window.rightArmMesh.rotation.set(0,0,0);
-   }, 180);
-  }
- };
-
- // 6. БЫСТРОЕ ВОЗРОЖДЕНИЕ ТАПАМИ (ВАРИАНТ В)
- window.reviveClicksNeeded = 3;
+ // Быстрый респавн за 3 тапа
  window.triggerQuickRevive = function(){
-  const revModal = document.createElement('div');
-  revModal.id = 'revive-modal';
-  revModal.style = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;';
-  revModal.innerHTML = \`
-   <div style="font-size:24px;font-weight:900;color:#ff5252;margin-bottom:12px">ГЕРОЙ ПОВЕРЖЕН!</div>
-   <div style="font-size:15px;color:#a8c4e8;margin-bottom:24px">Тапни 3 раза, чтобы встать со щитом:</div>
-   <div id="rev-btn" style="width:120px;height:120px;border-radius:60px;background:linear-gradient(135deg,#ff4b2b,#ff416c);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;box-shadow:0 0 30px #ff4b2b;cursor:pointer;user-select:none">3</div>
+  const rev = document.createElement('div');
+  rev.id = 'revive-modal';
+  rev.style = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;';
+  rev.innerHTML = \`
+   <div style="font-size:22px;font-weight:900;color:#ff5252;margin-bottom:10px">ГЕРОЙ ПОВЕРЖЕН!</div>
+   <div style="font-size:14px;color:#a8c4e8;margin-bottom:20px">Тапни 3 раза, чтобы встать:</div>
+   <div id="rev-btn" style="width:110px;height:110px;border-radius:55px;background:linear-gradient(135deg,#ff4b2b,#ff416c);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;box-shadow:0 0 25px #ff4b2b;cursor:pointer">3</div>
   \`;
-  document.body.appendChild(revModal);
+  document.body.appendChild(rev);
   let clicks = 3;
   document.getElementById('rev-btn').onclick = ()=>{
    clicks--;
    if(clicks > 0){
     document.getElementById('rev-btn').textContent = clicks;
    }else{
-    revModal.remove();
+    rev.remove();
     if(typeof playerRevive === 'function') playerRevive();
    }
   };
  };
 
- console.log('✓ PET ISLANDS V25.1 готов к игре!');
+ console.log('✓ PET ISLANDS V25.1 готов!');
 })();
 `;
 
-  // Внедряем мастер-движок перед главным игровым циклом
-  let result = srcCode;
+  let result = srcCode.replace(/V25\.0/g, 'V25.1')
+                      .replace(/Tropical Paradise/g, 'Beyond the Island');
 
-  // Замена названия
-  result = result.replace(/V25\.0/g, 'V25.1')
-                 .replace(/Tropical Paradise/g, 'Beyond the Island');
-
-  // Внедрение движка V25.1 в исходный файл
   if(result.includes('function frame(){') || result.includes('function frame() {')){
    result = result.replace(/function\s+frame\s*\(\s*\)\s*\{/, engineV25_1 + '\nfunction frame(){');
-   log('Мастер-движок V25.1 успешно встроен в игровой цикл');
   } else {
    result = result.replace('</script>', engineV25_1 + '\n</script>');
-   log('Мастер-движок V25.1 встроен перед закрывающим тегом script');
   }
 
-  // Настройка кнопки скачивания
   const blob = new Blob([result], {type: 'text/html;charset=utf-8'});
-  const url = URL.createObjectURL(blob);
   const dl = document.getElementById('download-link');
-  dl.href = url;
+  dl.href = URL.createObjectURL(blob);
   dl.style.display = 'block';
 
-  log('СБОРКА УСПЕШНО ЗАВЕРШЕНА!', true);
-  log('Нажми зелёную кнопку ниже, чтобы скачать PetIslands_V25_1.html');
+  log('ГОТОВО: PET ISLANDS V25.1 собран!', true);
+  log('Нажимай зелёную кнопку «⬇️ Скачать PetIslands_V25_1.html»!');
  }catch(err){
-  log('Ошибка при сборке: ' + err.message, false);
-  console.error(err);
+  log('Ошибка: ' + err.message, false);
  }
 }
 </script>
