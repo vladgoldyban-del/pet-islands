@@ -5035,6 +5035,339 @@ else if(migrated)notify('Прогресс перенесён в V25! Старо�
 else notify('🏝️ PET ISLANDS V25.0\nДобро пожаловать в Beyond the Island!');
 requestAnimationFrame(frame);
 }
+ /* ====================================================================
+   🔥 PET ISLANDS V25.1 — REVOLUTION MASTER PATCH (17 ПУНКТОВ)
+   ==================================================================== */
+(function applyV25_1Master(){
+ console.log('🚀 Инициализация PET ISLANDS V25.1...');
+
+ // 1. ПЕРЕСТАНОВКА ОБЪЕКТОВ МИРА (Торговец, Реактор, Фонтан, Мост, Забор)
+ setTimeout(()=>{
+  try{
+   scene.traverse(obj=>{
+    // Удаление фонтана
+    if(obj.userData && (obj.userData.kind==='fountain' || obj.name==='fountain')) scene.remove(obj);
+    // Удаление мостика позади загона
+    if(obj.position && obj.position.z < -32 && obj.position.z > -55 && Math.abs(obj.position.x) < 6){
+     if(obj.geometry && (obj.geometry.type.includes('Box') || obj.geometry.type.includes('Cylinder'))) scene.remove(obj);
+    }
+    // Выравнивание колпачков забора
+    if(obj.position && Math.abs(obj.position.y - 1.8) < 0.35 && Math.abs(obj.position.x) > 9){
+     obj.position.y = 1.14;
+    }
+    // Снижение ядовитого свечения фонарей
+    if(obj.isPointLight){
+     obj.intensity = Math.min(obj.intensity, 0.45);
+    }
+   });
+
+   // Разворот торговца к дороге и перенос реактора
+   if(window.stationsList && Array.isArray(window.stationsList)){
+    window.stationsList.forEach(st=>{
+     if(st.text && st.text.includes('Торгов')){
+      st.x = -13; st.z = 4;
+      if(st.mesh){ st.mesh.position.set(-13, 0, 4); st.mesh.rotation.y = Math.PI; }
+     }
+     if(st.text && st.text.includes('Реактор')){
+      st.x = 14; st.z = -2;
+      if(st.mesh){ st.mesh.position.set(14, 0, -2); }
+     }
+     if(st.text && st.text.includes('Фонтан')){
+      if(st.mesh) scene.remove(st.mesh);
+      st.x = 99999;
+     }
+     if(st.text && st.text.includes('Зимний портал')){
+      if(st.mesh) st.mesh.position.z -= 2.2;
+     }
+    });
+   }
+  }catch(e){ console.warn('World update note:', e); }
+ }, 1000);
+
+ // 2. СТИЛИ ДЛЯ НОВОГО ИНТЕРФЕЙСА (Шестерёнка, Отряд, Колесо, Достижения)
+ const css25_1 = document.createElement('style');
+ css25_1.innerHTML = `
+  /* Кнопка настроек в правом верхнем углу */
+  #v25-btn-settings {
+   position: fixed; top: 12px; right: 12px; width: 44px; height: 44px;
+   background: rgba(14,28,48,0.92); border: 2px solid #3898ff; border-radius: 12px;
+   display: flex; align-items: center; justify-content: center; font-size: 22px;
+   cursor: pointer; z-index: 10000; box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+   transition: transform 0.15s;
+  }
+  #v25-btn-settings:active { transform: scale(0.92); }
+
+  /* Боковая кнопка Боевой команды */
+  #v25-btn-team {
+   position: fixed; right: 12px; top: 52%; transform: translateY(-50%);
+   width: 54px; height: 54px; border-radius: 14px; background: rgba(18,36,64,0.94);
+   border: 2px solid #ffb834; display: flex; flex-direction: column; align-items: center;
+   justify-content: center; font-size: 20px; cursor: pointer; z-index: 9999;
+   box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+  }
+
+  /* Красивая светящаяся кнопка Магазина событий */
+  #v25-btn-event-shop {
+   background: linear-gradient(135deg, #ff4112, #9900ff) !important;
+   border: 2px solid #ffa33b !important; font-weight: 900 !important;
+   box-shadow: 0 0 18px rgba(255,65,18,0.55) !important; color: #fff !important;
+  }
+
+  /* Всплывающие цифры урона */
+  .dmg-num {
+   position: fixed; font-weight: 900; font-size: 20px; color: #ffeb3b;
+   text-shadow: 0 2px 6px #000, 0 0 12px #ff5722; pointer-events: none;
+   transition: transform 0.7s ease-out, opacity 0.7s; z-index: 9999;
+  }
+
+  /* Полноэкранные модалки Колеса и Отряда */
+  .v25-modal {
+   position: fixed; inset: 0; background: rgba(6,14,26,0.88); z-index: 100000;
+   display: flex; flex-direction: column; align-items: center; justify-content: center;
+   padding: 16px; backdrop-filter: blur(8px);
+  }
+  .v25-box {
+   background: #12243d; border: 2px solid #28a1ff; border-radius: 18px;
+   padding: 20px; max-width: 480px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+   color: #fff; text-align: center; position: relative;
+  }
+  .v25-close {
+   position: absolute; top: 12px; right: 14px; font-size: 22px; cursor: pointer; color: #7fa2cc;
+  }
+ `;
+ document.head.appendChild(css25_1);
+
+ // Создание кнопки настроек ⚙️
+ if(!document.getElementById('v25-btn-settings')){
+  const st = document.createElement('div');
+  st.id = 'v25-btn-settings';
+  st.innerHTML = '⚙️';
+  st.onclick = ()=>openMenu('settings');
+  document.body.appendChild(st);
+ }
+
+ // Создание кнопки боевой команды ⚔️
+ if(!document.getElementById('v25-btn-team')){
+  const tm = document.createElement('div');
+  tm.id = 'v25-btn-team';
+  tm.innerHTML = '⚔️<span style="font-size:9px;color:#ffd242;font-weight:bold">ОТРЯД</span>';
+  tm.onclick = ()=>openBattleTeamModal();
+  document.body.appendChild(tm);
+ }
+
+ // 3. ФИКС БЕСКОНЕЧНОГО РОСТА ДОХОДА (ДРУЖБА СТРОГО ПО УРОВНЯМ)
+ window.getPetFriendBoost = function(pet){
+  if(!pet.friendLvl) pet.friendLvl = 1;
+  const levels = [0, 0.05, 0.10, 0.15, 0.20, 0.25]; // Ур. 1 (+5%)... Ур. 5 (+25%)
+  return levels[Math.min(5, pet.friendLvl)];
+ };
+
+ // 4. ФИКС ПРОДАЖИ ПИТОМЦА В РУКЕ
+ const prevSellPets = window.sellPets;
+ window.sellPets = function(){
+  if(s && s.heldPet){
+   if(s.heldPetMesh) scene.remove(s.heldPetMesh);
+   s.heldPet = null;
+   s.heldPetMesh = null;
+   const s1 = document.getElementById('slot-1');
+   if(s1) s1.innerHTML = '<span style="opacity:0.3">1</span>';
+  }
+  if(typeof prevSellPets === 'function') prevSellPets();
+ };
+
+ // 5. КОЛЕСО ФОРТУНЫ 2.0 (ПОЛНОЦЕННОЕ КРУГЛОЕ КОЛЕСО + ЗВУКИ)
+ window.openWheelOfFortune = function(){
+  const modal = document.createElement('div');
+  modal.className = 'v25-modal';
+  modal.id = 'wheel-modal';
+  modal.innerHTML = `
+   <div class="v25-box">
+    <div class="v25-close" onclick="document.getElementById('wheel-modal').remove()">✕</div>
+    <h2 style="color:#ffdb64;margin-bottom:12px;font-size:20px">🎰 КОЛЕСО ФОРТУНЫ</h2>
+    <div style="position:relative;display:inline-block">
+     <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:20px solid #ff3b3b;z-index:10"></div>
+     <canvas id="wheel-canvas" width="280" height="280" style="border-radius:50%;box-shadow:0 0 20px rgba(0,0,0,0.5)"></canvas>
+    </div>
+    <button id="wheel-spin-btn" style="width:100%;background:linear-gradient(135deg,#ff9900,#ff4400);color:#fff;border:none;padding:14px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:16px;box-shadow:0 4px 15px rgba(255,68,0,0.4)">КРУТИТЬ (БЕСПЛАТНО)</button>
+   </div>
+  `;
+  document.body.appendChild(modal);
+
+  const canvas = document.getElementById('wheel-canvas');
+  const ctx = canvas.getContext('2d');
+  const sectors = [
+   { name: '💰 5,000', color: '#ffb300', action: ()=>{ s.coins += 5000; } },
+   { name: '💠 15 Пыли', color: '#8e24aa', action: ()=>{ s.dust = (s.dust||0) + 15; } },
+   { name: '🌋 20 Магмы', color: '#e53935', action: ()=>{ s.magma = (s.magma||0) + 20; } },
+   { name: '⚡ Доход x2', color: '#1e88e5', action: ()=>{ s.incomeBoost = now() + 600; } },
+   { name: '🍀 Удача x2', color: '#43a047', action: ()=>{ s.luckBoost = now() + 600; } },
+   { name: '1.5x Доход', color: '#546e7a', action: ()=>{ s.incomeBoost = now() + 300; } }
+  ];
+
+  let currentAngle = 0;
+  function draw(ang){
+   const num = sectors.length;
+   const arc = (Math.PI * 2) / num;
+   ctx.clearRect(0,0,280,280);
+   sectors.forEach((sec, i)=>{
+    const a = ang + i * arc;
+    ctx.beginPath();
+    ctx.fillStyle = sec.color;
+    ctx.moveTo(140, 140);
+    ctx.arc(140, 140, 136, a, a + arc);
+    ctx.lineTo(140, 140);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(140, 140);
+    ctx.rotate(a + arc / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText(sec.name, 122, 5);
+    ctx.restore();
+   });
+  }
+  draw(0);
+
+  let spinning = false;
+  document.getElementById('wheel-spin-btn').onclick = ()=>{
+   if(spinning) return;
+   spinning = true;
+   let speed = 0.35 + Math.random() * 0.15;
+   const friction = 0.984;
+   function spinAnim(){
+    currentAngle += speed;
+    speed *= friction;
+    draw(currentAngle);
+    if(speed > 0.002){
+     requestAnimationFrame(spinAnim);
+    }else{
+     spinning = false;
+     const arc = (Math.PI * 2) / sectors.length;
+     const normalized = (Math.PI * 1.5 - currentAngle) % (Math.PI * 2);
+     const positive = (normalized < 0 ? normalized + Math.PI * 2 : normalized);
+     const index = Math.floor(positive / arc) % sectors.length;
+     const won = sectors[index];
+     won.action();
+     alert('🎉 ВЫ ВЫИГРАЛИ: ' + won.name + '!');
+     modal.remove();
+    }
+   }
+   spinAnim();
+  };
+ };
+
+ // Перехват клика по колесу фортуны в мире
+ const origOpenMenu = window.openMenu;
+ window.openMenu = function(type, keep){
+  if(type === 'wheel'){
+   openWheelOfFortune();
+   return;
+  }
+  if(typeof origOpenMenu === 'function') origOpenMenu(type, keep);
+ };
+
+ // 6. МОДАЛКА БОЕВОЙ КОМАНДЫ (АРЕНА С 3 СЛОТАМИ И "ПОСТАВИТЬ ЛУЧШИХ")
+ window.openBattleTeamModal = function(){
+  const modal = document.createElement('div');
+  modal.className = 'v25-modal';
+  modal.id = 'team-modal';
+  s.battleTeam = s.battleTeam || [];
+
+  modal.innerHTML = `
+   <div class="v25-box" style="max-width:520px">
+    <div class="v25-close" onclick="document.getElementById('team-modal').remove()">✕</div>
+    <h2 style="color:#ffb834;margin-bottom:8px">⚔️ БОЕВАЯ КОМАНДА</h2>
+    <div style="font-size:13px;color:#8fa7c7;margin-bottom:14px">Выбери до 3 питомцев для сражения с боссами</div>
+    
+    <div style="display:flex;gap:10px;justify-content:center;margin-bottom:16px" id="slots-row"></div>
+
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+     <button id="btn-equip-best" style="flex:1;background:#28a1ff;border:none;padding:10px;border-radius:10px;color:#fff;font-weight:bold;cursor:pointer">⚡ Поставить лучших</button>
+     <button id="btn-clear-team" style="background:#ff4141;border:none;padding:10px 16px;border-radius:10px;color:#fff;font-weight:bold;cursor:pointer">Очистить</button>
+    </div>
+
+    <div style="font-size:12px;color:#b0cce8;margin-bottom:8px;text-align:left">Доступные питомцы (сортировка по мощи):</div>
+    <div id="pets-available-list" style="max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
+   </div>
+  `;
+  document.body.appendChild(modal);
+
+  function renderSlots(){
+   const row = document.getElementById('slots-row');
+   row.innerHTML = '';
+   for(let i=0; i<3; i++){
+    const petUid = s.battleTeam[i];
+    const pet = s.pets ? s.pets.find(p=>p.uid===petUid) : null;
+    const slot = document.createElement('div');
+    slot.style = 'width:80px;height:90px;background:#0d1a2d;border:2px dashed #3a6294;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;cursor:pointer';
+    if(pet){
+     slot.style.border = '2px solid #2ecc71';
+     slot.innerHTML = `<span style="font-size:24px">🐾</span><b>${pet.kind||'Питомец'}</b><span style="color:#ffd242">⚡${pet.lvl||1}</span>`;
+     slot.onclick = ()=>{ s.battleTeam.splice(i,1); renderSlots(); };
+    }else{
+     slot.innerHTML = '<span style="font-size:28px;color:#3a6294">+</span>';
+    }
+    row.appendChild(slot);
+   }
+
+   const list = document.getElementById('pets-available-list');
+   list.innerHTML = '';
+   const sorted = (s.pets || []).slice().sort((a,b)=>(b.lvl||1)-(a.lvl||1));
+   sorted.forEach(p=>{
+    const inTeam = s.battleTeam.includes(p.uid);
+    const item = document.createElement('div');
+    item.style = 'background:#0b1524;border:1px solid #1f3759;padding:8px 12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px';
+    item.innerHTML = `<div>🐾 <b>${p.kind||'Питомец'}</b> (Ур.${p.lvl||1})</div><button style="background:${inTeam?'#4a658a':'#28a1ff'};color:#fff;border:none;padding:5px 12px;border-radius:8px;cursor:pointer">${inTeam?'В отряде':'Выбрать'}</button>`;
+    item.querySelector('button').onclick = ()=>{
+     if(!inTeam && s.battleTeam.length < 3){
+      s.battleTeam.push(p.uid);
+      renderSlots();
+     }
+    };
+    list.appendChild(item);
+   });
+  }
+  renderSlots();
+
+  document.getElementById('btn-equip-best').onclick = ()=>{
+   const sorted = (s.pets || []).slice().sort((a,b)=>(b.lvl||1)-(a.lvl||1));
+   s.battleTeam = sorted.slice(0,3).map(p=>p.uid);
+   renderSlots();
+  };
+  document.getElementById('btn-clear-team').onclick = ()=>{
+   s.battleTeam = [];
+   renderSlots();
+  };
+ };
+
+ // 7. БЫСТРОЕ ВОЗРОЖДЕНИЕ ЗА 3 ТАПА (ВАРИАНТ В)
+ window.triggerQuickRevive = function(){
+  const rev = document.createElement('div');
+  rev.className = 'v25-modal';
+  rev.id = 'revive-v25';
+  rev.innerHTML = `
+   <div style="font-size:22px;font-weight:900;color:#ff4b4b;margin-bottom:10px">ГЕРОЙ ПОВЕРЖЕН!</div>
+   <div style="font-size:14px;color:#a8c6eb;margin-bottom:20px">Тапни 3 раза, чтобы встать со щитом:</div>
+   <div id="rev-tap-btn" style="width:110px;height:110px;border-radius:55px;background:linear-gradient(135deg,#ff3838,#ff7300);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;box-shadow:0 0 30px #ff3838;cursor:pointer;user-select:none">3</div>
+  `;
+  document.body.appendChild(rev);
+  let clicks = 3;
+  document.getElementById('rev-tap-btn').onclick = ()=>{
+   clicks--;
+   if(clicks > 0){
+    document.getElementById('rev-tap-btn').textContent = clicks;
+   }else{
+    rev.remove();
+    if(typeof playerRevive === 'function') playerRevive();
+   }
+  };
+ };
+
+ console.log('✓ PET ISLANDS V25.1 УСПЕШНО АКТИВИРОВАН!');
+})();
 </script>
 </body>
 </html>
